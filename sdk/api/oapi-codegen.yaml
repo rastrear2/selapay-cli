@@ -1,0 +1,12 @@
+# Configuração do gerador do SDK Go (ADR 0017): tipos e cliente do
+# api/openapi.yaml, sem a especificação embutida. Rode pelo backend:
+# make -C backend generate.
+package: api
+generate:
+  models: true
+  client: true
+output-options:
+  skip-prune: true
+  # O contrato já tem esquemas terminados em Response (StartSignupResponse):
+  # a resposta de cada operação no cliente leva o sufixo Result.
+  response-type-suffix: Result
