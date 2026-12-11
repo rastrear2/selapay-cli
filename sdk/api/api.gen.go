@@ -246,26 +246,28 @@ func (e CardRequestStatus) Valid() bool {
 
 // Defines values for ChargeEventType.
 const (
-	ChargeEventTypeCancelled         ChargeEventType = "cancelled"
-	ChargeEventTypeCardDeclined      ChargeEventType = "card_declined"
-	ChargeEventTypeChargebackClosed  ChargeEventType = "chargeback_closed"
-	ChargeEventTypeChargebackLost    ChargeEventType = "chargeback_lost"
-	ChargeEventTypeChargebackOpened  ChargeEventType = "chargeback_opened"
-	ChargeEventTypeChargebackWon     ChargeEventType = "chargeback_won"
-	ChargeEventTypeConfirmed         ChargeEventType = "confirmed"
-	ChargeEventTypeCreated           ChargeEventType = "created"
-	ChargeEventTypeFeeDivergence     ChargeEventType = "fee_divergence"
-	ChargeEventTypeFeeSettled        ChargeEventType = "fee_settled"
-	ChargeEventTypeOverdue           ChargeEventType = "overdue"
-	ChargeEventTypePaid              ChargeEventType = "paid"
-	ChargeEventTypePartiallyRefunded ChargeEventType = "partially_refunded"
-	ChargeEventTypeReceived          ChargeEventType = "received"
-	ChargeEventTypeRefundFailed      ChargeEventType = "refund_failed"
-	ChargeEventTypeRefundRequested   ChargeEventType = "refund_requested"
-	ChargeEventTypeRefunded          ChargeEventType = "refunded"
-	ChargeEventTypeRegistered        ChargeEventType = "registered"
-	ChargeEventTypeRejected          ChargeEventType = "rejected"
-	ChargeEventTypeRemovedByProvider ChargeEventType = "removed_by_provider"
+	ChargeEventTypeCancelled                  ChargeEventType = "cancelled"
+	ChargeEventTypeCardDeclined               ChargeEventType = "card_declined"
+	ChargeEventTypeChargebackAwaitingReversal ChargeEventType = "chargeback_awaiting_reversal"
+	ChargeEventTypeChargebackClosed           ChargeEventType = "chargeback_closed"
+	ChargeEventTypeChargebackInDispute        ChargeEventType = "chargeback_in_dispute"
+	ChargeEventTypeChargebackLost             ChargeEventType = "chargeback_lost"
+	ChargeEventTypeChargebackOpened           ChargeEventType = "chargeback_opened"
+	ChargeEventTypeChargebackWon              ChargeEventType = "chargeback_won"
+	ChargeEventTypeConfirmed                  ChargeEventType = "confirmed"
+	ChargeEventTypeCreated                    ChargeEventType = "created"
+	ChargeEventTypeFeeDivergence              ChargeEventType = "fee_divergence"
+	ChargeEventTypeFeeSettled                 ChargeEventType = "fee_settled"
+	ChargeEventTypeOverdue                    ChargeEventType = "overdue"
+	ChargeEventTypePaid                       ChargeEventType = "paid"
+	ChargeEventTypePartiallyRefunded          ChargeEventType = "partially_refunded"
+	ChargeEventTypeReceived                   ChargeEventType = "received"
+	ChargeEventTypeRefundFailed               ChargeEventType = "refund_failed"
+	ChargeEventTypeRefundRequested            ChargeEventType = "refund_requested"
+	ChargeEventTypeRefunded                   ChargeEventType = "refunded"
+	ChargeEventTypeRegistered                 ChargeEventType = "registered"
+	ChargeEventTypeRejected                   ChargeEventType = "rejected"
+	ChargeEventTypeRemovedByProvider          ChargeEventType = "removed_by_provider"
 )
 
 // Valid indicates whether the value is a known member of the ChargeEventType enum.
@@ -275,7 +277,11 @@ func (e ChargeEventType) Valid() bool {
 		return true
 	case ChargeEventTypeCardDeclined:
 		return true
+	case ChargeEventTypeChargebackAwaitingReversal:
+		return true
 	case ChargeEventTypeChargebackClosed:
+		return true
+	case ChargeEventTypeChargebackInDispute:
 		return true
 	case ChargeEventTypeChargebackLost:
 		return true
@@ -403,6 +409,33 @@ func (e ChargeStatus) Valid() bool {
 	case ChargeStatusReceived:
 		return true
 	case ChargeStatusRefunded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChargebackStatus.
+const (
+	ChargebackStatusAwaitingReversal ChargebackStatus = "awaiting_reversal"
+	ChargebackStatusInDispute        ChargebackStatus = "in_dispute"
+	ChargebackStatusLost             ChargebackStatus = "lost"
+	ChargebackStatusRequested        ChargebackStatus = "requested"
+	ChargebackStatusWon              ChargebackStatus = "won"
+)
+
+// Valid indicates whether the value is a known member of the ChargebackStatus enum.
+func (e ChargebackStatus) Valid() bool {
+	switch e {
+	case ChargebackStatusAwaitingReversal:
+		return true
+	case ChargebackStatusInDispute:
+		return true
+	case ChargebackStatusLost:
+		return true
+	case ChargebackStatusRequested:
+		return true
+	case ChargebackStatusWon:
 		return true
 	default:
 		return false
@@ -654,7 +687,9 @@ const (
 	EventTypeCardRequestStatusChanged          EventType = "card_request.status_changed"
 	EventTypeChargeCancelled                   EventType = "charge.cancelled"
 	EventTypeChargeCardDeclined                EventType = "charge.card_declined"
+	EventTypeChargeChargebackAwaitingReversal  EventType = "charge.chargeback_awaiting_reversal"
 	EventTypeChargeChargebackClosed            EventType = "charge.chargeback_closed"
+	EventTypeChargeChargebackInDispute         EventType = "charge.chargeback_in_dispute"
 	EventTypeChargeChargebackLost              EventType = "charge.chargeback_lost"
 	EventTypeChargeChargebackOpened            EventType = "charge.chargeback_opened"
 	EventTypeChargeChargebackWon               EventType = "charge.chargeback_won"
@@ -710,7 +745,11 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeChargeCardDeclined:
 		return true
+	case EventTypeChargeChargebackAwaitingReversal:
+		return true
 	case EventTypeChargeChargebackClosed:
+		return true
+	case EventTypeChargeChargebackInDispute:
 		return true
 	case EventTypeChargeChargebackLost:
 		return true
@@ -824,7 +863,9 @@ func (e EventTypeCardRequest) Valid() bool {
 const (
 	EventTypeChargeChargeCancelled                  EventTypeCharge = "charge.cancelled"
 	EventTypeChargeChargeCardDeclined               EventTypeCharge = "charge.card_declined"
+	EventTypeChargeChargeChargebackAwaitingReversal EventTypeCharge = "charge.chargeback_awaiting_reversal"
 	EventTypeChargeChargeChargebackClosed           EventTypeCharge = "charge.chargeback_closed"
+	EventTypeChargeChargeChargebackInDispute        EventTypeCharge = "charge.chargeback_in_dispute"
 	EventTypeChargeChargeChargebackLost             EventTypeCharge = "charge.chargeback_lost"
 	EventTypeChargeChargeChargebackOpened           EventTypeCharge = "charge.chargeback_opened"
 	EventTypeChargeChargeChargebackWon              EventTypeCharge = "charge.chargeback_won"
@@ -849,7 +890,11 @@ func (e EventTypeCharge) Valid() bool {
 		return true
 	case EventTypeChargeChargeCardDeclined:
 		return true
+	case EventTypeChargeChargeChargebackAwaitingReversal:
+		return true
 	case EventTypeChargeChargeChargebackClosed:
+		return true
+	case EventTypeChargeChargeChargebackInDispute:
 		return true
 	case EventTypeChargeChargeChargebackLost:
 		return true
@@ -2014,6 +2059,7 @@ func (e PublicPaymentUnavailableReason) Valid() bool {
 // Defines values for PublicPaymentStatus.
 const (
 	PublicPaymentStatusCancelled PublicPaymentStatus = "cancelled"
+	PublicPaymentStatusDisputed  PublicPaymentStatus = "disputed"
 	PublicPaymentStatusOverdue   PublicPaymentStatus = "overdue"
 	PublicPaymentStatusPaid      PublicPaymentStatus = "paid"
 	PublicPaymentStatusPending   PublicPaymentStatus = "pending"
@@ -2024,6 +2070,8 @@ const (
 func (e PublicPaymentStatus) Valid() bool {
 	switch e {
 	case PublicPaymentStatusCancelled:
+		return true
+	case PublicPaymentStatusDisputed:
 		return true
 	case PublicPaymentStatusOverdue:
 		return true
@@ -2085,6 +2133,7 @@ func (e PublicReceiptRecipientDocumentType) Valid() bool {
 
 // Defines values for PublicReceiptStatus.
 const (
+	PublicReceiptStatusDisputed          PublicReceiptStatus = "disputed"
 	PublicReceiptStatusPaid              PublicReceiptStatus = "paid"
 	PublicReceiptStatusPartiallyRefunded PublicReceiptStatus = "partially_refunded"
 	PublicReceiptStatusRefunded          PublicReceiptStatus = "refunded"
@@ -2093,6 +2142,8 @@ const (
 // Valid indicates whether the value is a known member of the PublicReceiptStatus enum.
 func (e PublicReceiptStatus) Valid() bool {
 	switch e {
+	case PublicReceiptStatusDisputed:
+		return true
 	case PublicReceiptStatusPaid:
 		return true
 	case PublicReceiptStatusPartiallyRefunded:
@@ -3671,9 +3722,13 @@ type Charge struct {
 	// CancelRequestedAt Quando o cancelamento foi pedido. O cancelamento termina no provedor (a cobrança passa a `cancelled` em segundos); enquanto isso, a cobrança ainda aparece `pending`, e a tela deve tratá-la como "cancelamento em andamento".
 	CancelRequestedAt *time.Time `json:"cancelRequestedAt"`
 	CancelledAt       *time.Time `json:"cancelledAt"`
-	ClientReference   *string    `json:"clientReference"`
-	ConfirmedAt       *time.Time `json:"confirmedAt"`
-	CreatedAt         Timestamp  `json:"createdAt"`
+
+	// Chargeback A contestação do cartão (spec 038): nula enquanto a cobrança
+	// nunca foi contestada; depois de encerrada, fica com o resultado.
+	Chargeback      *ChargeChargeback `json:"chargeback"`
+	ClientReference *string           `json:"clientReference"`
+	ConfirmedAt     *time.Time        `json:"confirmedAt"`
+	CreatedAt       Timestamp         `json:"createdAt"`
 
 	// CustomerId UUID v7.
 	CustomerId Id `json:"customerId"`
@@ -3725,6 +3780,9 @@ type Charge struct {
 
 	// Status `confirmed` libera o serviço (pagamento confirmado); `received` é o
 	// dinheiro conciliado. Estado só avança; evento antigo não o faz voltar.
+	// `chargeback` é a contestação do cartão em aberto (spec 038), com a
+	// etapa em `Charge.chargeback`: ganha, a cobrança volta ao estado pago
+	// que o provedor mostrar; perdida, vai a `refunded`.
 	Status         ChargeStatus        `json:"status"`
 	SubscriptionId *openapi_types.UUID `json:"subscriptionId"`
 
@@ -3753,6 +3811,22 @@ type ChargeBreakdown struct {
 
 	// RefundedCents Valor em centavos de real.
 	RefundedCents Cents `json:"refundedCents"`
+}
+
+// ChargeChargeback A última contestação da cobrança; cada etapa fica também na linha do tempo (`listChargeEvents`).
+type ChargeChargeback struct {
+	// ClosedAt Quando a contestação terminou (ganha ou perdida); nula em aberto.
+	ClosedAt *time.Time `json:"closedAt"`
+	OpenedAt Timestamp  `json:"openedAt"`
+
+	// Status A situação da contestação do cartão (spec 038). Em aberto, com a
+	// cobrança em `chargeback`: `requested` (o pagador contestou no banco
+	// do cartão), `in_dispute` (a defesa está em análise) e
+	// `awaiting_reversal` (a disputa foi ganha, mas o valor ainda não
+	// voltou: não é pago ainda). Encerrada: `won` (o provedor mostra a
+	// cobrança paga de novo) e `lost` (o valor voltou ao pagador; a
+	// cobrança fica `refunded`).
+	Status ChargebackStatus `json:"status"`
 }
 
 // ChargeDefaults defines model for ChargeDefaults.
@@ -3817,7 +3891,7 @@ type ChargeEvent struct {
 	Id         Id        `json:"id"`
 	OccurredAt Timestamp `json:"occurredAt"`
 
-	// Type `chargeback_closed` é dos fatos antigos: a disputa encerrada agora é `chargeback_won` ou `chargeback_lost` (spec 037).
+	// Type `chargeback_closed` é dos fatos antigos: a disputa encerrada agora é `chargeback_won` ou `chargeback_lost` (spec 037). As etapas do meio da contestação são `chargeback_in_dispute` e `chargeback_awaiting_reversal` (spec 038).
 	Type ChargeEventType `json:"type"`
 }
 
@@ -3827,7 +3901,7 @@ type ChargeEventListResponse struct {
 	Meta ListMeta      `json:"meta"`
 }
 
-// ChargeEventType `chargeback_closed` é dos fatos antigos: a disputa encerrada agora é `chargeback_won` ou `chargeback_lost` (spec 037).
+// ChargeEventType `chargeback_closed` é dos fatos antigos: a disputa encerrada agora é `chargeback_won` ou `chargeback_lost` (spec 037). As etapas do meio da contestação são `chargeback_in_dispute` e `chargeback_awaiting_reversal` (spec 038).
 type ChargeEventType string
 
 // ChargeFine defines model for ChargeFine.
@@ -3925,7 +3999,19 @@ type ChargeSplitStatus string
 
 // ChargeStatus `confirmed` libera o serviço (pagamento confirmado); `received` é o
 // dinheiro conciliado. Estado só avança; evento antigo não o faz voltar.
+// `chargeback` é a contestação do cartão em aberto (spec 038), com a
+// etapa em `Charge.chargeback`: ganha, a cobrança volta ao estado pago
+// que o provedor mostrar; perdida, vai a `refunded`.
 type ChargeStatus string
+
+// ChargebackStatus A situação da contestação do cartão (spec 038). Em aberto, com a
+// cobrança em `chargeback`: `requested` (o pagador contestou no banco
+// do cartão), `in_dispute` (a defesa está em análise) e
+// `awaiting_reversal` (a disputa foi ganha, mas o valor ainda não
+// voltou: não é pago ainda). Encerrada: `won` (o provedor mostra a
+// cobrança paga de novo) e `lost` (o valor voltou ao pagador; a
+// cobrança fica `refunded`).
+type ChargebackStatus string
 
 // ChoosePaymentMethodRequest defines model for ChoosePaymentMethodRequest.
 type ChoosePaymentMethodRequest struct {
@@ -4380,6 +4466,9 @@ type CustomerPortalCharge struct {
 
 	// Status `confirmed` libera o serviço (pagamento confirmado); `received` é o
 	// dinheiro conciliado. Estado só avança; evento antigo não o faz voltar.
+	// `chargeback` é a contestação do cartão em aberto (spec 038), com a
+	// etapa em `Charge.chargeback`: ganha, a cobrança volta ao estado pago
+	// que o provedor mostrar; perdida, vai a `refunded`.
 	Status         ChargeStatus        `json:"status"`
 	SubscriptionId *openapi_types.UUID `json:"subscriptionId"`
 }
@@ -4901,7 +4990,10 @@ type EventSubscription struct {
 // EventType Um significado, um nome (spec 037, seção 8). `charge.chargeback_closed`
 // não é mais emitido nem aceito em endpoint novo: a disputa encerrada
 // sai como `charge.chargeback_won` ou `charge.chargeback_lost`; o valor
-// fica no enum só para os eventos antigos ainda guardados.
+// fica no enum só para os eventos antigos ainda guardados. As etapas do
+// meio da contestação (spec 038) são `charge.chargeback_in_dispute` e
+// `charge.chargeback_awaiting_reversal` (a disputa ganha com o valor
+// ainda por voltar: não devolva o serviço por ele).
 type EventType string
 
 // EventTypeCardRequest Eventos do pedido do cartão do titular (`card_request.*`). Subconjunto de `EventType`.
@@ -4921,7 +5013,10 @@ type EventTypeInfo struct {
 	// Type Um significado, um nome (spec 037, seção 8). `charge.chargeback_closed`
 	// não é mais emitido nem aceito em endpoint novo: a disputa encerrada
 	// sai como `charge.chargeback_won` ou `charge.chargeback_lost`; o valor
-	// fica no enum só para os eventos antigos ainda guardados.
+	// fica no enum só para os eventos antigos ainda guardados. As etapas do
+	// meio da contestação (spec 038) são `charge.chargeback_in_dispute` e
+	// `charge.chargeback_awaiting_reversal` (a disputa ganha com o valor
+	// ainda por voltar: não devolva o serviço por ele).
 	Type EventType `json:"type"`
 }
 
@@ -6445,8 +6540,10 @@ type PublicPayment struct {
 	// pagar, o cartão fica salvo e as próximas cobranças da assinatura
 	// são feitas nele automaticamente. A página mostra o aceite antes do
 	// botão, com o link da área do cliente para trocar ou cancelar.
-	SavesCardForSubscription bool                `json:"savesCardForSubscription"`
-	Status                   PublicPaymentStatus `json:"status"`
+	SavesCardForSubscription bool `json:"savesCardForSubscription"`
+
+	// Status `disputed`: o pagamento foi contestado no banco do cartão e a contestação está em aberto (spec 038); a página não aceita pagar de novo.
+	Status PublicPaymentStatus `json:"status"`
 
 	// UnavailableReason Por que a cobrança não aceita pagamento (spec 030), nulo fora do
 	// cancelamento. `cancelled`: a empresa cancelou ("Esta cobrança foi
@@ -6495,7 +6592,7 @@ type PublicPaymentReceipt struct {
 	RefundedCents Cents                 `json:"refundedCents"`
 	Refunds       []PublicReceiptRefund `json:"refunds"`
 
-	// Status `paid` (confirmado ou recebido), `partially_refunded` ou `refunded`.
+	// Status `paid` (confirmado ou recebido), `partially_refunded`, `refunded` ou `disputed` (o pagamento foi contestado no banco do cartão e a contestação está em aberto, spec 038).
 	Status PublicReceiptStatus `json:"status"`
 
 	// Transaction Os detalhes da transação pela forma de pagamento; só o da forma usada vem preenchido.
@@ -6519,7 +6616,7 @@ type PublicPaymentResponse struct {
 	Meta Meta          `json:"meta"`
 }
 
-// PublicPaymentStatus defines model for PublicPaymentStatus.
+// PublicPaymentStatus `disputed`: o pagamento foi contestado no banco do cartão e a contestação está em aberto (spec 038); a página não aceita pagar de novo.
 type PublicPaymentStatus string
 
 // PublicPaymentStatusResponse defines model for PublicPaymentStatusResponse.
@@ -6534,7 +6631,9 @@ type PublicPaymentStatusView struct {
 
 	// PixAutomatic A autorização pedida nesta página (spec 034), para acompanhar a ativação; nula sem pedido.
 	PixAutomatic *PublicPaymentStatusViewPixAutomatic `json:"pixAutomatic"`
-	Status       PublicPaymentStatus                  `json:"status"`
+
+	// Status `disputed`: o pagamento foi contestado no banco do cartão e a contestação está em aberto (spec 038); a página não aceita pagar de novo.
+	Status PublicPaymentStatus `json:"status"`
 }
 
 // PublicPaymentStatusViewPixAutomatic A autorização pedida nesta página (spec 034), para acompanhar a ativação; nula sem pedido.
@@ -6642,7 +6741,7 @@ type PublicReceiptRefund struct {
 	RefundedAt time.Time `json:"refundedAt"`
 }
 
-// PublicReceiptStatus `paid` (confirmado ou recebido), `partially_refunded` ou `refunded`.
+// PublicReceiptStatus `paid` (confirmado ou recebido), `partially_refunded`, `refunded` ou `disputed` (o pagamento foi contestado no banco do cartão e a contestação está em aberto, spec 038).
 type PublicReceiptStatus string
 
 // PublicReceiptTransaction Os detalhes da transação pela forma de pagamento; só o da forma usada vem preenchido.
@@ -7996,7 +8095,10 @@ type WebhookDelivery struct {
 	// EventType Um significado, um nome (spec 037, seção 8). `charge.chargeback_closed`
 	// não é mais emitido nem aceito em endpoint novo: a disputa encerrada
 	// sai como `charge.chargeback_won` ou `charge.chargeback_lost`; o valor
-	// fica no enum só para os eventos antigos ainda guardados.
+	// fica no enum só para os eventos antigos ainda guardados. As etapas do
+	// meio da contestação (spec 038) são `charge.chargeback_in_dispute` e
+	// `charge.chargeback_awaiting_reversal` (a disputa ganha com o valor
+	// ainda por voltar: não devolva o serviço por ele).
 	EventType EventType `json:"eventType"`
 
 	// Id UUID v7.

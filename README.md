@@ -66,3 +66,7 @@ go build ./cmd/selapay
 `scripts/release.sh 0.1.0` gera os binários e o `SHA256SUMS` em `dist/`.
 
 Documentação: https://docs.selapay.com.br
+
+## Licença
+
+MIT. Veja o arquivo [LICENSE](LICENSE).
